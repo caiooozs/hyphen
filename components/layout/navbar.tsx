@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
 import { navigation } from "@/config/navigation";
 import { getVisibleSocialLinks } from "@/config/social";
-import { mediaQueries } from "@/lib/animations/animation-config";
 import { useLenis } from "@/components/providers/smooth-scroll-provider";
 import { AnchorLink } from "@/components/ui/anchor-link";
 import { BrandMark } from "@/components/brand/brand-mark";
@@ -28,6 +27,12 @@ import {
 /** Scroll distance (px) after which the bar switches to its solid state. */
 const SCROLL_THRESHOLD = 32;
 const MOBILE_MENU_ID = "mobile-menu";
+
+/**
+ * Width from which the links fit in the bar (Tailwind's `lg`); below it they
+ * live in the menu panel. Must match the `lg:` classes on the nav and toggle.
+ */
+const NAV_LINKS_QUERY = "(min-width: 1024px)";
 
 /**
  * Floating glass navbar (reference: kcarrasco.com): a pill held a few pixels
@@ -64,9 +69,9 @@ export function Navbar() {
     return () => smoothScroll.start();
   }, [menuOpen, smoothScroll]);
 
-  // The toggle is hidden from `md` up; close the panel if the viewport grows.
+  // The toggle is hidden from `lg` up; close the panel if the viewport grows.
   useEffect(() => {
-    const query = window.matchMedia(mediaQueries.desktop);
+    const query = window.matchMedia(NAV_LINKS_QUERY);
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setMenuOpen(false);
     };
@@ -127,7 +132,7 @@ export function Navbar() {
             <BrandMark />
           </AnchorLink>
 
-          <nav aria-label="Principal" className="hidden md:block">
+          <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center gap-8">
               {navigation.map((item) => (
                 <li key={item.href}>
@@ -156,7 +161,7 @@ export function Navbar() {
               ref={toggleRef}
               variant="glass"
               size="icon"
-              className="size-10 md:hidden"
+              className="size-10 lg:hidden"
               aria-label="Abrir menu"
               aria-expanded={menuOpen}
               aria-controls={MOBILE_MENU_ID}

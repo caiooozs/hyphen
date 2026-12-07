@@ -1,6 +1,6 @@
 /** Editable homepage copy (pt-BR). Join-CTA destinations come from config/site.ts. */
 
-import type { TeamMember } from "@/types";
+import type { EventPhoto, TeamMember } from "@/types";
 
 export const heroContent = {
   /**
@@ -142,6 +142,177 @@ export const teamContent = {
       linkedin: "https://www.linkedin.com/in/bruno-oliveira-056923248/",
     },
   ] satisfies TeamMember[],
+} as const;
+
+/** Event names, as the photos' chips show them (one per folder in public/events). */
+const EVENT = {
+  core: "Hyphen Core",
+  recnplay: "REC'n'Play",
+  techwoman: "Tech Woman",
+  devfest: "DevFest Recife",
+  bits: "Bits & Charts",
+  oficinas: "Oficinas",
+} as const;
+
+/**
+ * "Eventos" section: a mosaic of event photos (public/events, one folder per
+ * event) that opens a gallery with all of them. `photos` is the gallery order;
+ * `mosaic` picks the photos for the mosaic's slots, in slot order (see
+ * components/events/event-gallery.tsx). `focus` keeps faces in view where a
+ * slot crops the photo.
+ */
+export const eventsContent = {
+  /** The second word renders highlighted. */
+  heading: ["Nossos", "eventos."],
+  text: "Momentos que conectam, ideias que inspiram.",
+  more: "Ver mais fotos",
+  gallery: {
+    title: "Fotos dos eventos",
+    description: "Use as setas do teclado ou deslize para ver as outras fotos.",
+    previous: "Foto anterior",
+    next: "Próxima foto",
+    close: "Fechar galeria",
+  },
+  photos: [
+    {
+      id: "core",
+      src: "/events/hyphen core.jpg",
+      event: EVENT.core,
+      alt: "Caio, Dacy e Evellyn abraçados e sorrindo, em foto preto e branco",
+      focus: "50% 40%",
+    },
+    {
+      id: "recnplay-palestra",
+      src: "/events/recnplay/49324572-230a-490d-bea3-a67aaacc01c5.jpg",
+      event: EVENT.recnplay,
+      alt: "Evellyn fala ao microfone diante de uma parede com a marca do Porto Digital",
+      focus: "68% 40%",
+    },
+    {
+      id: "recnplay-turma",
+      src: "/events/recnplay/c19b2350-26c0-4a97-9485-72e810d857fc.jpg",
+      event: EVENT.recnplay,
+      alt: "Evellyn, Bruno e amigos da comunidade posando na rua do REC'n'Play, um deles com máscara de Homem-Aranha",
+      focus: "50% 45%",
+    },
+    {
+      id: "recnplay-grupo",
+      src: "/events/recnplay/48a76c64-0be6-4a93-a123-96e74cc5c931.jpg",
+      event: EVENT.recnplay,
+      alt: "Foto de grupo com dezenas de participantes sorrindo numa sala",
+      focus: "50% 45%",
+    },
+    {
+      id: "recnplay-oficina",
+      src: "/events/recnplay/c26237e8-0e4b-43c0-a04a-2f9fc5855ce2.jpg",
+      event: EVENT.recnplay,
+      alt: "Oficina numa sala de computadores, com Evellyn ao microfone",
+      focus: "50% 60%",
+    },
+    {
+      id: "recnplay-louco",
+      src: "/events/recnplay/c7e2b98f-6a9d-4b07-aad3-390959ea0248.jpg",
+      event: EVENT.recnplay,
+      alt: "Bruno, Evellyn e Caio no LOUCO, o Laboratório de Objetos Urbanos Conectados",
+      focus: "50% 45%",
+    },
+    {
+      id: "recnplay-plateia",
+      src: "/events/recnplay/3b5bda04-8920-427c-8b97-c447c763b086.jpg",
+      event: EVENT.recnplay,
+      alt: "Participantes sentados às mesas de um espaço de eventos, acompanhando uma apresentação",
+      focus: "50% 60%",
+    },
+    {
+      id: "recnplay-selfie",
+      src: "/events/recnplay/415dc54a-436c-4b2a-acb2-8a6b25aa7dc3.jpg",
+      event: EVENT.recnplay,
+      alt: "Selfie de Caio, Bruno e amigos da comunidade numa rua, fazendo sinal de positivo",
+      focus: "50% 50%",
+    },
+    {
+      id: "recnplay-pose",
+      src: "/events/recnplay/e119de52-b65a-4c01-96f8-623eb81eb3d1.jpg",
+      event: EVENT.recnplay,
+      alt: "Caio e Evellyn fazendo o sinal de paz para a câmera",
+      focus: "50% 50%",
+    },
+    {
+      id: "techwoman-painel",
+      src: "/events/techwoman/1230f1ff-3972-4ec8-9f4e-0fdf906a5409.jpg",
+      event: EVENT.techwoman,
+      alt: "Evellyn em frente ao painel do Tech Woman 2026",
+      focus: "52% 50%",
+    },
+    {
+      id: "techwoman-apoio",
+      src: "/events/techwoman/6940f6ee-66e3-4ae4-8d97-643503b5771e.jpg",
+      event: EVENT.techwoman,
+      alt: "Evellyn e Dacy apontando para o painel de apoiadores do evento",
+      focus: "50% 45%",
+    },
+    {
+      id: "techwoman-trio",
+      src: "/events/techwoman/aea088dd-81e7-45ed-8bef-3fa9098a1945.jpg",
+      event: EVENT.techwoman,
+      alt: "Evellyn e Dacy sorrindo ao lado de uma convidada do evento",
+      focus: "50% 35%",
+    },
+    {
+      id: "devfest-gdg",
+      src: "/events/devfest/2f1f3d6b-a1d1-490d-9249-9e9553ffd4c7.jpg",
+      event: EVENT.devfest,
+      alt: "Evellyn abraçada a um organizador do GDG Recife",
+      focus: "52% 40%",
+    },
+    {
+      id: "devfest-selfie",
+      src: "/events/devfest/43106a70-8d7a-4954-846a-27c952579e31.jpg",
+      event: EVENT.devfest,
+      alt: "Selfie de Dacy e Bruno no DevFest",
+      focus: "50% 45%",
+    },
+    {
+      id: "devfest-trio",
+      src: "/events/devfest/63a8f66c-279a-4a97-ba3e-756ae4e01468.jpg",
+      event: EVENT.devfest,
+      alt: "Evellyn entre duas pessoas da organização do GDG Recife",
+      focus: "50% 50%",
+    },
+    {
+      id: "devfest-dupla",
+      src: "/events/devfest/c1b291be-417d-482e-b0ff-2a615c209818.jpg",
+      event: EVENT.devfest,
+      alt: "Selfie de Evellyn e Bruno no DevFest",
+      focus: "62% 45%",
+    },
+    {
+      id: "bits",
+      src: "/events/bits and charts/2c59f59e-43bf-4f1d-9ede-f68a26b246eb.jpg",
+      event: EVENT.bits,
+      alt: "Dacy, Bruno e Caio com o palestrante e participantes do Bits & Charts, diante de um telão",
+      focus: "50% 40%",
+    },
+    {
+      id: "oficinas",
+      src: "/events/oficinas/0b84fddf-0575-4b59-b3c4-0b518321db1b.jpg",
+      event: EVENT.oficinas,
+      alt: "Selfie de Evellyn com Caio ao fundo, fazendo o sinal de paz",
+      focus: "50% 40%",
+    },
+  ] satisfies EventPhoto[],
+  /** Photos of the mosaic's slots, in slot order. */
+  mosaic: [
+    "core",
+    "recnplay-palestra",
+    "techwoman-painel",
+    "recnplay-grupo",
+    "devfest-gdg",
+    "techwoman-apoio",
+    "devfest-selfie",
+    "bits",
+    "recnplay-oficina",
+  ],
 } as const;
 
 /**

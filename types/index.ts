@@ -22,6 +22,19 @@ export interface TeamMember {
   linkedin?: string;
 }
 
+/** A photo in the "Eventos" mosaic and gallery. */
+export interface EventPhoto {
+  /** Stable key; the mosaic refers to photos by it. */
+  id: string;
+  /** Path under /public, e.g. `/events/devfest/foto.jpg`. */
+  src: string;
+  /** Event name, shown as the photo's chip. */
+  event: string;
+  alt: string;
+  /** Focal point as a CSS position, kept in view when the photo is cropped. */
+  focus?: string;
+}
+
 export type SocialPlatform = "instagram" | "whatsapp" | "discord" | "linktree";
 
 export interface SocialLink {

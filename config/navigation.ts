@@ -6,5 +6,6 @@ export const navigation: readonly NavItem[] = [
   { label: "Sobre", href: "#sobre" },
   { label: "Comunidade", href: "#comunidade" },
   { label: "Equipe", href: "#equipe" },
+  { label: "Eventos", href: "#eventos" },
   { label: "Canais", href: "#canais" },
 ];

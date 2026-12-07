@@ -2,6 +2,7 @@ import { Hero } from "@/components/hero/hero";
 import { About } from "@/components/sections/about";
 import { Channels } from "@/components/sections/channels";
 import { Community } from "@/components/sections/community";
+import { Events } from "@/components/sections/events";
 import { Team } from "@/components/sections/team";
 
 /**
@@ -15,6 +16,7 @@ export default function Home() {
       <About />
       <Community />
       <Team />
+      <Events />
       <Channels />
     </>
   );
