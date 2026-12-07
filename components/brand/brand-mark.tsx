@@ -11,8 +11,9 @@ export const brandLockup = {
 } as const;
 
 /**
- * "Hyphen Community" lockup set in type: "Community" sits under "Hyphen".
- * Inherits `currentColor`, so it works on any tone.
+ * "Hyphen Community" lockup set in type, on one line: "Community" sits next
+ * to "Hyphen", on its baseline. Inherits `currentColor`, so it works on any
+ * tone.
  *
  * TODO: when the official logo (SVG) arrives, replace the body of this
  * component with it; nothing else in the project needs to change.
@@ -21,12 +22,12 @@ export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex flex-col items-start gap-1.5 whitespace-nowrap",
+        "inline-flex items-baseline gap-[0.34em] text-lg leading-none whitespace-nowrap md:text-xl",
         className,
       )}
     >
-      <span className="font-brand text-lg leading-none md:text-xl md:leading-none">{brandLockup.wordmark}</span>
-      <span className="font-sans text-[0.6875rem] leading-none font-medium tracking-[0.06em] opacity-70 md:text-xs md:leading-none">
+      <span className="font-brand">{brandLockup.wordmark}</span>
+      <span className="font-sans text-[0.8em] font-medium opacity-75">
         {brandLockup.descriptor}
       </span>
     </span>
