@@ -174,6 +174,10 @@ const LAYER = "pointer-events-none absolute inset-0 rounded-[inherit]";
 const HOLO = `${LAYER} [mix-blend-mode:var(--pc-blend)]`;
 const HOLO_LAYER = "absolute inset-0";
 const PHOTO = "pointer-events-none absolute select-none";
+/** Rounds the photo. The tile's own overflow clip is not enough: the photo is a
+ *  composited layer (parallax transform) inside the 3D-tilted card, and Chrome
+ *  then drops the rounded corners. clip-path always applies. */
+const PHOTO_CLIP = `${LAYER} overflow-hidden [clip-path:inset(0_round_var(--pc-radius))]`;
 const INFO = "absolute right-4 bottom-4 left-4 text-off-white";
 const NAME = "text-lg leading-tight font-semibold tracking-[-0.01em]";
 const TITLE = "mt-1 text-[0.8125rem] leading-snug text-off-white/75";
@@ -415,20 +419,22 @@ function ProfileCard({
           <span className={LAYER} style={SHEEN_STYLE} />
           {!photo && <Foil />}
           {photo ? (
-            <span className={PHOTO} style={PHOTO_STYLE}>
-              <Image
-                src={photo.src}
-                alt={name ? `Foto de ${name}` : ""}
-                fill
-                sizes={sizes}
-                draggable={false}
-                className="object-cover"
-                style={{
-                  objectPosition: photo.focus ?? "50% 50%",
-                  transformOrigin: photo.focus ?? "50% 50%",
-                  scale: photo.zoom ?? 1,
-                }}
-              />
+            <span className={PHOTO_CLIP}>
+              <span className={PHOTO} style={PHOTO_STYLE}>
+                <Image
+                  src={photo.src}
+                  alt={name ? `Foto de ${name}` : ""}
+                  fill
+                  sizes={sizes}
+                  draggable={false}
+                  className="object-cover"
+                  style={{
+                    objectPosition: photo.focus ?? "50% 50%",
+                    transformOrigin: photo.focus ?? "50% 50%",
+                    scale: photo.zoom ?? 1,
+                  }}
+                />
+              </span>
             </span>
           ) : (
             placeholder
