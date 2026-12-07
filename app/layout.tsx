@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Audiowide, JetBrains_Mono, Montserrat } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
 import { siteConfig } from "@/config/site";
@@ -94,6 +96,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </AppProviders>
+        {/* Vercel Web Analytics and Speed Insights: they only send data from
+            Vercel deployments (in dev they just log to the console). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
