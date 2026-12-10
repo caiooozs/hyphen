@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -13,8 +14,10 @@ import { siteConfig } from "@/config/site";
 import { navigation } from "@/config/navigation";
 import { getVisibleSocialLinks } from "@/config/social";
 import { useLenis } from "@/components/providers/smooth-scroll-provider";
-import { AnchorLink } from "@/components/ui/anchor-link";
+import type { NavItem } from "@/types";
+import { NavLink, resolveNavHref } from "@/components/ui/nav-link";
 import { BrandMark } from "@/components/brand/brand-mark";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import {
@@ -42,11 +45,13 @@ const NAV_LINKS_QUERY = "(min-width: 1024px)";
  */
 export function Navbar() {
   const smoothScroll = useLenis();
+  const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const pendingTarget = useRef<string | null>(null);
+  const pendingTarget = useRef<NavItem["href"] | null>(null);
 
   // A sentinel at the top of the page is observed instead of listening to
   // scroll: the callback fires only when it enters/leaves the viewport, so state
@@ -81,11 +86,11 @@ export function Navbar() {
 
   function handleMobileLinkClick(
     event: ReactMouseEvent<HTMLAnchorElement>,
-    href: string,
+    href: NavItem["href"],
   ) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // Scroll only after the panel finished closing, so its scroll lock cannot
-    // fight the programmatic scroll.
+    // Scroll (or navigate) only after the panel finished closing, so its
+    // scroll lock cannot fight the programmatic scroll.
     event.preventDefault();
     pendingTarget.current = href;
     setMenuOpen(false);
@@ -95,8 +100,13 @@ export function Navbar() {
     if (open) return;
     const target = pendingTarget.current;
     pendingTarget.current = null;
-    if (target) smoothScroll.scrollToSection(target);
-    else toggleRef.current?.focus();
+    if (!target) {
+      toggleRef.current?.focus();
+    } else if (target.startsWith("#") && pathname === "/") {
+      smoothScroll.scrollToSection(target);
+    } else if (target !== pathname) {
+      router.push(resolveNavHref(target, pathname));
+    }
   }
 
   const socials = getVisibleSocialLinks();
@@ -124,24 +134,33 @@ export function Navbar() {
               : "bg-midnight/40 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_4px_6px_rgb(2_6_23/0.1)]",
           )}
         >
-          <AnchorLink
+          <NavLink
             href="#inicio"
             aria-label={`Voltar ao início, ${siteConfig.name}`}
             className="-mx-2 flex min-h-11 items-center px-2"
           >
             <BrandMark />
-          </AnchorLink>
+          </NavLink>
 
           <nav aria-label="Principal" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-7 xl:gap-8">
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <AnchorLink
-                    href={item.href}
-                    className="flex min-h-11 items-center text-sm font-medium text-foreground/70 transition-colors duration-(--duration-fast) hover:text-foreground"
-                  >
-                    {item.label}
-                  </AnchorLink>
+                  {item.highlight ? (
+                    <NavLink
+                      href={item.href}
+                      className="vitrine-nav-link flex h-9 items-center rounded-full px-4 text-sm font-semibold tracking-[-0.01em] text-off-white"
+                    >
+                      <span className="relative z-10">{item.label}</span>
+                    </NavLink>
+                  ) : (
+                    <NavLink
+                      href={item.href}
+                      className="flex min-h-11 items-center text-sm font-medium text-foreground/70 transition-colors duration-(--duration-fast) hover:text-foreground"
+                    >
+                      {item.label}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>
@@ -198,14 +217,26 @@ export function Navbar() {
               {navigation.map((item, index) => (
                 <li key={item.href} className="border-b border-border">
                   <a
-                    href={item.href}
+                    href={resolveNavHref(item.href, pathname)}
+                    aria-current={item.href === pathname ? "page" : undefined}
                     onClick={(event) => handleMobileLinkClick(event, item.href)}
                     className="flex min-h-14 items-baseline gap-4 py-3 text-h3 font-bold"
                   >
                     <span className="font-mono text-label font-medium text-highlight tabular-nums">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    {item.label}
+                    {item.highlight ? (
+                      <span className="flex items-center gap-3">
+                        <span className="bg-linear-to-r from-off-white via-sky to-electric-soft bg-clip-text text-transparent">
+                          {item.label}
+                        </span>
+                        <Badge variant="on-dark" className="self-center border-sky/40 text-sky">
+                          Novo
+                        </Badge>
+                      </span>
+                    ) : (
+                      item.label
+                    )}
                   </a>
                 </li>
               ))}

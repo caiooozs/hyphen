@@ -126,6 +126,16 @@
       opacity: 0;
     }
   }
+
+  /* Vitrine: a label swapping to a new value → `animate-vitrine-swap` */
+  --animate-vitrine-swap: vitrine-swap 0.55s var(--ease-out-expo) both;
+  @keyframes vitrine-swap {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 0 0.3em;
+    }
+  }
 }
 
 :root {
@@ -491,6 +501,152 @@
   }
   .tok-com {
     color: color-mix(in oklab, var(--color-off-white) 45%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Vitrine (/vitrine)                                                  */
+/* ------------------------------------------------------------------ */
+
+/* The detail's accent is the current wallpaper's color. Registered as a
+   color so changing it glides (glows, rings, ambient light follow). */
+@property --vitrine-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3166f0;
+}
+
+/* Vitrine text and labels in Poppins (font.ts). The theme's font variables
+   are resolved at the root, so the scope redefines them; the navbar and
+   footer, outside it, keep the site's fonts. */
+.vitrine-type {
+  --font-sans:
+    var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: var(--font-sans);
+  --font-heading: var(--font-sans);
+  font-family: var(--font-sans);
+}
+
+/* Angle of the light sweeping around the navbar's "Vitrine" pill. */
+@property --vitrine-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  .vitrine-detail {
+    transition: --vitrine-accent var(--duration-slower) var(--ease-out-quart);
+  }
+
+  /* Featured navbar link: layered sapphire-glass pill with an animated prism
+     rim and subtle zenith/nadir aurora (brand colors only, no icon). */
+  .vitrine-nav-link {
+    --vitrine-ring: conic-gradient(
+      from var(--vitrine-sweep),
+      color-mix(in oklab, var(--color-sky) 22%, transparent) 0deg,
+      var(--color-sky) 42deg,
+      var(--color-ice) 65deg,
+      var(--color-electric) 105deg,
+      color-mix(in oklab, var(--color-sky) 22%, transparent) 165deg 360deg
+    );
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    background:
+      radial-gradient(
+          90% 95% at 50% 0%,
+          color-mix(in oklab, var(--color-sky) 24%, transparent),
+          transparent 72%
+        )
+        padding-box,
+      radial-gradient(
+          95% 85% at 50% 110%,
+          color-mix(in oklab, var(--color-electric) 28%, transparent),
+          transparent 74%
+        )
+        padding-box,
+      linear-gradient(
+          180deg,
+          color-mix(in oklab, var(--color-navy) 82%, var(--color-midnight)),
+          var(--color-midnight)
+        )
+        padding-box,
+      var(--vitrine-ring) border-box;
+    box-shadow:
+      0 0 22px -6px color-mix(in oklab, var(--color-sky) 50%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--color-ice) 30%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--color-electric) 25%, transparent);
+    animation: vitrine-sweep 5s linear infinite;
+    transition:
+      box-shadow var(--duration-base) var(--ease-out-quart),
+      transform var(--duration-fast) var(--ease-out-quart);
+  }
+  .vitrine-nav-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      color-mix(in oklab, var(--color-ice) 24%, transparent) 50%,
+      transparent 80%
+    );
+    transform: translateX(-115%);
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+  }
+  .vitrine-nav-link:hover {
+    box-shadow:
+      0 0 30px -4px color-mix(in oklab, var(--color-sky) 78%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--color-ice) 45%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--color-electric) 38%, transparent);
+  }
+  .vitrine-nav-link:hover::after {
+    transform: translateX(115%);
+  }
+  .vitrine-nav-link[aria-current="page"] {
+    background:
+      radial-gradient(
+          90% 95% at 50% 0%,
+          color-mix(in oklab, var(--color-sky) 40%, transparent),
+          transparent 72%
+        )
+        padding-box,
+      radial-gradient(
+          100% 90% at 50% 110%,
+          color-mix(in oklab, var(--color-electric) 48%, transparent),
+          transparent 74%
+        )
+        padding-box,
+      linear-gradient(
+          180deg,
+          color-mix(in oklab, var(--color-electric) 34%, var(--color-midnight)),
+          color-mix(in oklab, var(--color-navy) 90%, var(--color-midnight))
+        )
+        padding-box,
+      var(--vitrine-ring) border-box;
+    box-shadow:
+      0 0 28px -4px color-mix(in oklab, var(--color-sky) 70%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--color-ice) 55%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--color-sky) 35%, transparent);
+    text-shadow: 0 0 14px color-mix(in oklab, var(--color-sky) 55%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vitrine-nav-link {
+      animation: none;
+    }
+    .vitrine-nav-link::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes vitrine-sweep {
+  to {
+    --vitrine-sweep: 360deg;
   }
 }
 

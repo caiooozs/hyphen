@@ -6,7 +6,8 @@ import { siteConfig } from "@/config/site";
 import { getVisibleSocialLinks } from "@/config/social";
 import { BrandMark, brandLockup } from "@/components/brand/brand-mark";
 import { SocialIcon } from "@/components/brand/social-icon";
-import { AnchorLink } from "@/components/ui/anchor-link";
+import { BackToTop } from "@/components/ui/back-to-top";
+import { NavLink } from "@/components/ui/nav-link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 
@@ -43,9 +44,9 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-3">
               {navigation.map((item) => (
                 <li key={item.href}>
-                  <AnchorLink href={item.href} className={LINK}>
+                  <NavLink href={item.href} className={LINK}>
                     {item.label}
-                  </AnchorLink>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -71,10 +72,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col-reverse gap-4 border-t border-foreground/10 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {footerContent.legal}</p>
-          <AnchorLink href="#inicio" className={LINK}>
+          <BackToTop className={LINK}>
             {footerContent.backToTop}
             <ArrowUpIcon aria-hidden="true" className="size-4" />
-          </AnchorLink>
+          </BackToTop>
         </div>
       </Container>
 
