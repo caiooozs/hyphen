@@ -102,6 +102,8 @@ export function Navbar() {
     pendingTarget.current = null;
     if (!target) {
       toggleRef.current?.focus();
+    } else if (target === "/" && pathname === "/") {
+      smoothScroll.scrollToTop({ clearHash: true, focusId: "inicio" });
     } else if (target.startsWith("#") && pathname === "/") {
       smoothScroll.scrollToSection(target);
     } else if (target !== pathname) {
@@ -135,7 +137,7 @@ export function Navbar() {
           )}
         >
           <NavLink
-            href="#inicio"
+            href="/"
             aria-label={`Voltar ao início, ${siteConfig.name}`}
             className="-mx-2 flex min-h-11 items-center px-2"
           >

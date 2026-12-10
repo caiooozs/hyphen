@@ -319,8 +319,8 @@ export function WallpaperDetail({
                   <p className="mt-3 flex items-center gap-2.5 text-lead">
                     <span
                       aria-hidden="true"
-                      className="size-3.5 rounded-full shadow-[0_0_14px_var(--vitrine-accent)]"
-                      style={{ background: wallpaper.colorInfo.swatch }}
+                      className="vitrine-orb size-3.5 rounded-full"
+                      style={{ background: wallpaper.colorInfo.swatch, "--orb-glow": wallpaper.colorInfo.hex } as CSSProperties}
                     />
                     <span key={wallpaper.color} className="animate-vitrine-swap motion-reduce:animate-none">
                       {wallpaper.colorInfo.name}

@@ -178,8 +178,8 @@ export function ColorPicker({ label, current, options, onSelect, onPreview }: Pi
             >
               <span
                 aria-hidden="true"
-                className="size-7 rounded-full shadow-[inset_0_1px_1px_rgb(255_255_255/0.5),inset_0_-2px_4px_rgb(0_0_0/0.35),0_4px_10px_-4px_rgb(0_0_0/0.6)] transition-transform duration-(--duration-base) ease-out-quart group-hover/sw:scale-110 group-data-checked/sw:scale-90"
-                style={{ background: color.swatch }}
+                className="vitrine-orb size-7 rounded-full group-hover/sw:scale-110 group-hover/sw:shadow-[inset_0_1px_1.5px_rgb(255_255_255/0.85),inset_0_-2px_4px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(255_255_255/0.26),0_0_20px_-2px_var(--orb-glow)] group-data-checked/sw:scale-90"
+                style={{ background: color.swatch, "--orb-glow": color.hex } as CSSProperties}
               />
               {SPECIAL_COLORS.has(option.value) && (
                 <SparkleIcon

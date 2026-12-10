@@ -6,7 +6,7 @@ import type { NavItem } from "@/types";
  * `/…` entries are routes of their own.
  */
 export const navigation: readonly NavItem[] = [
-  { label: "Início", href: "#inicio" },
+  { label: "Início", href: "/" },
   { label: "Sobre", href: "#sobre" },
   { label: "Comunidade", href: "#comunidade" },
   { label: "Equipe", href: "#equipe" },

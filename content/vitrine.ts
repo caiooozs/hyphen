@@ -151,9 +151,18 @@ export const backgrounds: readonly WallpaperBackground[] = [
   },
 ];
 
-/** Glossy orb for a swatch: highlight, body and shadow tones. */
+/** Luminous liquid-glass orb for a swatch: highlight, body and shadow tones. */
 const orb = (high: string, body: string, low: string) =>
-  `radial-gradient(circle at 32% 28%, ${high} 0%, ${body} 52%, ${low} 100%)`;
+  [
+    // Crisp specular pinpoint glint
+    `radial-gradient(circle at 30% 24%, #ffffff 0%, rgb(255 255 255 / 0.88) 7%, rgb(255 255 255 / 0) 21%)`,
+    // Internal bottom-right caustic refraction glow
+    `radial-gradient(circle at 75% 78%, ${high} 0%, color-mix(in oklab, ${body} 65%, transparent) 24%, transparent 54%)`,
+    // Soft upper lens bloom
+    `radial-gradient(circle at 34% 30%, color-mix(in oklab, ${high} 78%, white) 0%, transparent 45%)`,
+    // Deep glass body
+    `radial-gradient(circle at 44% 42%, ${body} 0%, color-mix(in oklab, ${body} 65%, ${low}) 58%, ${low} 100%)`,
+  ].join(", ");
 
 export const colors: readonly WallpaperColor[] = [
   {
@@ -166,7 +175,7 @@ export const colors: readonly WallpaperColor[] = [
     id: "dark",
     name: "Dark",
     hex: "#c3c7d2",
-    swatch: orb("#ffffff", "#8b909c", "#060608"),
+    swatch: orb("#e2e8f0", "#475063", "#05070c"),
   },
   {
     id: "light",

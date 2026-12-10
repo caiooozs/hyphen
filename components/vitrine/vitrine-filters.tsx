@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { XIcon } from "lucide-react";
@@ -151,8 +151,8 @@ export function VitrineFilters({
           >
             <span
               aria-hidden="true"
-              className="size-4 rounded-full ring-offset-2 ring-offset-midnight transition-[scale,box-shadow] duration-(--duration-fast) group-hover/f:scale-110 group-data-checked/f:ring-2 group-data-checked/f:ring-off-white"
-              style={{ background: color.swatch }}
+              className="vitrine-orb size-4 rounded-full transition-[scale,outline-color] duration-(--duration-fast) group-hover/f:scale-110 group-data-checked/f:outline-2 group-data-checked/f:outline-offset-2 group-data-checked/f:outline-off-white"
+              style={{ background: color.swatch, "--orb-glow": color.hex } as CSSProperties}
             />
           </Radio.Root>
         ))}

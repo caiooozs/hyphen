@@ -540,6 +540,36 @@
     transition: --vitrine-accent var(--duration-slower) var(--ease-out-quart);
   }
 
+  /* Luminous liquid-glass color orb used in vitrine swatches and cards. */
+  .vitrine-orb {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 1.5px rgb(255 255 255 / 0.72),
+      inset 0 -2px 4px rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      0 0 14px -3px color-mix(in oklab, var(--orb-glow, transparent) 78%, transparent),
+      0 4px 10px -4px rgb(0 0 0 / 0.65);
+    transition:
+      transform var(--duration-base) var(--ease-out-quart),
+      box-shadow var(--duration-base) var(--ease-out-quart);
+  }
+  .vitrine-orb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      138deg,
+      rgb(255 255 255 / 0.36) 0%,
+      rgb(255 255 255 / 0.06) 28%,
+      transparent 52%,
+      color-mix(in oklab, var(--orb-glow, white) 38%, transparent) 100%
+    );
+    mix-blend-mode: screen;
+  }
+
   /* Featured navbar link: layered sapphire-glass pill with an animated prism
      rim and subtle zenith/nadir aurora (brand colors only, no icon). */
   .vitrine-nav-link {

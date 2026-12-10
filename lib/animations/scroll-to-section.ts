@@ -44,3 +44,39 @@ export function scrollToSection(
 
   return true;
 }
+
+/**
+ * Scrolls to the very top of the page (0), optionally clearing any URL hash
+ * back to the clean path and moving focus to `focusId`.
+ */
+export function scrollToTop(
+  lenis: Lenis | null,
+  { clearHash = false, focusId = "conteudo" }: { clearHash?: boolean; focusId?: string } = {},
+): void {
+  const prefersReducedMotion = window.matchMedia(
+    mediaQueries.reduceMotion,
+  ).matches;
+
+  if (lenis) {
+    lenis.scrollTo(0, { force: true });
+  } else {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  }
+
+  if (clearHash && window.location.hash) {
+    window.history.pushState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}`,
+    );
+  }
+
+  const target = document.getElementById(focusId);
+  if (target) {
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
+}

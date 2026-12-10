@@ -82,8 +82,8 @@ export function WallpaperCard({ wallpaper, sizes, eager = false, className, onOp
           <span className="flex min-w-0 items-center gap-2">
             <span
               aria-hidden="true"
-              className="size-2.5 shrink-0 rounded-full"
-              style={{ background: wallpaper.colorInfo.swatch }}
+              className="vitrine-orb size-2.5 shrink-0 rounded-full"
+              style={{ background: wallpaper.colorInfo.swatch, "--orb-glow": wallpaper.colorInfo.hex } as CSSProperties}
             />
             {/* Paid examples all share one background: the color is what tells them apart. */}
             <span className="truncate font-medium text-foreground/90">

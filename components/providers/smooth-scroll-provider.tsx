@@ -11,7 +11,7 @@ import {
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/animations/gsap";
 import { mediaQueries } from "@/lib/animations/animation-config";
-import { scrollToSection } from "@/lib/animations/scroll-to-section";
+import { scrollToSection, scrollToTop } from "@/lib/animations/scroll-to-section";
 
 /**
  * Stable controller exposed through context. Its identity never changes, so
@@ -23,6 +23,8 @@ export interface SmoothScrollController {
   readonly instance: Lenis | null;
   /** Smooth (Lenis) or native scroll to a section id, offset for the fixed navbar. */
   scrollToSection: (target: string) => boolean;
+  /** Smooth (Lenis) or native scroll to the top of the page. */
+  scrollToTop: (options?: { clearHash?: boolean; focusId?: string }) => void;
   /**
    * Pause scrolling (e.g. while a modal is open). Remembered if
    * called before Lenis exists. No-op without Lenis (native scroll).
@@ -43,6 +45,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
         return lenisRef.current;
       },
       scrollToSection: (target) => scrollToSection(lenisRef.current, target),
+      scrollToTop: (options) => scrollToTop(lenisRef.current, options),
       stop: () => {
         stoppedRef.current = true;
         lenisRef.current?.stop();
