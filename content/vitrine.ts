@@ -289,21 +289,20 @@ const each = (fn: (background: WallpaperBackgroundId) => Wallpaper) =>
 
 /**
  * Grid order. PC rows go color by color (four backgrounds each), so at four
- * columns every row is one color; Dark has the symbol-only version on two
- * backgrounds only, so it closes the list. Celular is a 3×3 matrix: rows are
- * colors, columns are designs.
+ * columns every row is one color; Azul, Dark and Light come first with and
+ * without the signature. Celular is a 3×3 matrix: rows are colors, columns
+ * are designs.
  */
 export const wallpapers: readonly Wallpaper[] = [
   ...each((bg) => pc(bg, "azul", "assinatura")),
   ...each((bg) => pc(bg, "azul")),
   ...each((bg) => pc(bg, "dark", "assinatura")),
+  ...each((bg) => pc(bg, "dark")),
   ...each((bg) => pc(bg, "light", "assinatura")),
   ...each((bg) => pc(bg, "light")),
   ...(
     ["roxo", "rosa", "vermelho", "laranja", "amarelo", "verde", "agua"] as const
   ).flatMap((color) => each((bg) => pc(bg, color))),
-  pc("lago-tech", "dark"),
-  pc("vidros-ios", "dark"),
 
   ...(["azul", "light", "dark"] as const).flatMap((color) =>
     (["vidros-ios", "cristal", "seda"] as const).map((bg) => cel(bg, color)),
